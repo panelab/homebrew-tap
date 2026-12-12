@@ -7,24 +7,24 @@ cask "a1edit" do
 
   url "https://github.com/panelab/a1edit/releases/download/v#{version}/A1Edit-#{version}-#{arch}.dmg"
   name "A1Edit"
-  desc "GPU-rendered non-linear video editor with a multitrack timeline, color grading and an audio mixer"
+  desc "GPU-rendered video editor with a multitrack timeline"
   homepage "https://github.com/panelab/a1edit"
 
   livecheck do
     url :url
     strategy :github_latest
+    regex(/^v?(\d+(?:\.\d+)+(?:-[\w.]+)?)$/i)
   end
 
   # A1Edit updates itself (Help > Check for Updates).
   auto_updates true
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "A1Edit.app"
 
   # A1Edit isn't notarized yet, so Gatekeeper would refuse the first start.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/A1Edit.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/A1Edit.app"], must_succeed: false
   end
 
   zap trash: [
