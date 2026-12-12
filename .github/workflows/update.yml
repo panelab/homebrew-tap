@@ -22,7 +22,10 @@ jobs:
           tag="$(gh release view --repo panelab/a1edit --json tagName --jq .tagName)"
           version="${tag#v}"
           gh release download "$tag" --repo panelab/a1edit --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP"
-          curl -fsSL -o "$RUNNER_TEMP/package-manifests" "https://raw.githubusercontent.com/panelab/a1edit/$tag/bin/package-manifests"
+          # The script as of that release (releases before it existed: master's).
+          for ref in "$tag" master; do
+            curl -fsSL -o "$RUNNER_TEMP/package-manifests" "https://raw.githubusercontent.com/panelab/a1edit/$ref/bin/package-manifests" && break
+          done
           python3 "$RUNNER_TEMP/package-manifests" --version "$version" --sums "$RUNNER_TEMP/SHA256SUMS.txt" --out "$RUNNER_TEMP/out"
           cp -a "$RUNNER_TEMP/out/homebrew/Casks"/. Casks/
           git add -A
