@@ -1,6 +1,6 @@
 cask "egress" do
-  version "0.1.0"
-  sha256 "1d567799cb0c5cb5d7a337ffae5340f394462587e40460ac0864b96e105dcbaa"
+  version "0.1.1"
+  sha256 "229792c48a0d80a9680d91025ff924f462f5e21e4daca07faa6eb82854bf0f76"
 
   url "https://github.com/panelab/egress/releases/download/v#{version}/Egress-#{version}-arm64.dmg"
   name "Egress"
