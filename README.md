@@ -10,6 +10,8 @@ This tap is updated by the release job in [panelab/a1edit](https://github.com/pa
 # Egress for Homebrew
 
 ```sh
+brew tap panelab/tap
+brew trust --cask panelab/tap/egress
 brew install --cask panelab/tap/egress
 ```
 
