@@ -1,9 +1,9 @@
 cask "a1edit" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.0.6-beta"
-  sha256 arm:   "0ee4e27a6430edac4ec6dfc5bbd5eda040d4d4bea98ee375899e0bc2587cfbac",
-         intel: "a7dbb1e02661e5f3bfac6205e340d53a5222715f30a8e19d0a1b856d330f63d1"
+  version "0.0.7-beta"
+  sha256 arm:   "bad22b4743a2fdee067ec4a1cf20b2c9368c3f58569d97c080ce3e3ac5c65efe",
+         intel: "1214328dd1e202fd9c945f0cda110efc3524cbf9bb3b79fa7552d8f4b3f6a349"
 
   url "https://github.com/panelab/a1edit/releases/download/v#{version}/A1Edit-#{version}-#{arch}.dmg"
   name "A1Edit"
